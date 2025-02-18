@@ -1,0 +1,483 @@
+openapi: 3.0.0
+info:
+  title: Audit Track Service RESTful API
+  description: ASUS Enterprise Audit Track Service 以 Portal 需求列出其需要的 Restful API Response 以 Json 格式呈現
+  version: 1.0.0
+  termsOfService: "http://0.0.0.0:8115"
+  contact:
+    email: "osci_admin@asus.com"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+servers:
+  - url: http://127.0.0.1:8115/ats/api/v1/
+    description: local develop environment
+tags:
+  - name: "User/Logs"
+    description: "Logs RESTful APIs"
+  - name: "Admin/Logs"
+    description: "Logs RESTful APIs"
+  - name: "Admin/System"
+    description: "System RESTful APIs"
+    
+paths:
+##
+#
+#   User RESTful APIs
+#
+##
+## logs
+  '/project/{project-id}/logs':
+    get:
+      summary: 列出指定 ProjectID 的記錄
+      security:
+        - bearerAuth: []
+      tags:
+        - "User/Logs"
+      parameters:
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/query.service'
+        - $ref: '#/components/parameters/query.limit'
+        - $ref: '#/components/parameters/query.offset'
+        - $ref: '#/components/parameters/query.language'
+        - $ref: '#/components/parameters/query.user.where'
+        - $ref: '#/components/parameters/query.from'
+        - $ref: '#/components/parameters/query.to'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listLogsOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/listLogsOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+  '/logs':
+    get:
+      summary: 列出 ProjectID 為空的記錄
+      security:
+        - bearerAuth: []
+      tags:
+        - "User/Logs"
+      parameters:
+        - $ref: '#/components/parameters/query.service'
+        - $ref: '#/components/parameters/query.limit'
+        - $ref: '#/components/parameters/query.offset'
+        - $ref: '#/components/parameters/query.language'
+        - $ref: '#/components/parameters/query.user.where'
+        - $ref: '#/components/parameters/query.from'
+        - $ref: '#/components/parameters/query.to'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listLogsOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/listLogsOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+
+##
+#
+#   Admin RESTful APIs
+#
+##
+## logs
+  '/admin/logs':
+    get:
+      summary: 列出所有的記錄
+      security:
+        - bearerAuth: []
+      tags:
+        - "Admin/Logs"
+      parameters:
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/query.service'
+        - $ref: '#/components/parameters/query.limit'
+        - $ref: '#/components/parameters/query.offset'
+        - $ref: '#/components/parameters/query.language'
+        - $ref: '#/components/parameters/query.admin.where'
+        - $ref: '#/components/parameters/query.op'
+        - $ref: '#/components/parameters/query.from'
+        - $ref: '#/components/parameters/query.to'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listLogsOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/listLogsOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+
+components:
+  ##
+  #
+  # securitySchemes
+  #
+  ##
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  ##
+  #
+  # Parameter
+  #
+  ##
+  parameters:
+    path.projectId:
+      in: path
+      name: project-id
+      schema:
+        type: string
+      required: true
+      description: "IAM Project ID"
+    query.service:
+      in: query
+      name: service
+      schema:
+        type: string
+      required: false
+      description: "服務名稱"
+    query.limit:
+      in: query
+      name: limit
+      schema:
+        type: integer
+        minimum: -1
+        default: 100
+      required: false
+      description: "-1表示全部顯示"
+    query.offset:
+      in: query
+      name: offset
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+      required: false
+      description: "從第幾筆開始取得"
+    query.language:
+      in: query
+      name: language
+      schema:
+        type: string
+      required: false
+      description: "翻譯語系"
+      examples:
+        繁體中文:
+          value: "zh-tw"
+    query.user.where:
+      in: query
+      name: where
+      schema:
+        type: array
+        items:
+          type: string
+      description: "此功能可以帶入欄位及值作為查詢條件，來篩選出滿足條件的清單。"
+      examples:
+        actionID:
+          summary: "指定 action id"
+          value: ["where=action.id=14272"]
+        actionMessage:
+          summary: "指定 action message"
+          value: ["where=action.message=\"\""]
+        actionName:
+          summary: "指定 action name"
+          value: ["where=action.name=admin:GetProject"]
+        actionTime:
+          summary: "指定 action time"
+          value: ["where=action.time=2024-10-22T01:29:23.641Z"]
+        metaHostName:
+          summary: "指定 meta hostName"
+          value: ["where=meta.hostName=iam-deployment-7b9897d4dd-rmqk8"]
+        metaLatency:
+          summary: "指定 meta latency"
+          value: ["where=meta.latency=2.924544ms"]
+        metaLocation:
+          summary: "指定 meta location"
+          value: ["where=meta.location=b29fa38a-37ef-4e64-8fb4-bf8662068882\n"]
+        metaRequestID:
+          summary: "指定 meta requestID"
+          value: ["where=meta.requestID=f1db4a65-0746-4dfa-801c-233f334db46e"]
+        metaStatusCode:
+          summary: "指定 meta statusCode"
+          value: ["where=meta.statusCode=200"]
+        resourceID:
+          summary: "指定 resourceID"
+          value: ["where=resource.id=\"\""]
+        resourceName:
+          summary: "指定 resourceName"
+          value: ["where=resource.name=\"\""]
+        saatUser:
+          summary: "指定 saatUserID"
+          value: ["where=saatUser.id=\"\""]
+        serviceID:
+          summary: "指定 serviceID"
+          value: ["where=service.id=14"]
+        serviceName:
+          summary: "指定 serviceName"
+          value: ["where=service.name=PegasusIAM"]
+        sourceIP:
+          summary: "指定 sourceIP"
+          value: ["where=source.ip=10.78.19.203"]
+    query.admin.where:
+      in: query
+      name: where
+      schema:
+        type: array
+        items:
+          type: string
+      description: "此功能可以帶入欄位及值作為查詢條件，來篩選出滿足條件的清單。"
+      examples:
+        actionID:
+          summary: "指定 action id"
+          value: ["where=action.id=14272"]
+        actionMessage:
+          summary: "指定 action message"
+          value: ["where=action.message=\"\""]
+        actionName:
+          summary: "指定 action name"
+          value: ["where=action.name=admin:GetProject"]
+        actionTime:
+          summary: "指定 action time"
+          value: ["where=action.time=2024-10-22T01:29:23.641Z"]
+        metaHostName:
+          summary: "指定 meta hostName"
+          value: ["where=meta.hostName=iam-deployment-7b9897d4dd-rmqk8"]
+        metaLatency:
+          summary: "指定 meta latency"
+          value: ["where=meta.latency=2.924544ms"]
+        metaLocation:
+          summary: "指定 meta location"
+          value: ["where=meta.location=b29fa38a-37ef-4e64-8fb4-bf8662068882\n"]
+        metaRequestID:
+          summary: "指定 meta requestID"
+          value: ["where=meta.requestID=f1db4a65-0746-4dfa-801c-233f334db46e"]
+        metaStatusCode:
+          summary: "指定 meta statusCode"
+          value: ["where=meta.statusCode=200"]
+        projectID:
+          summary: "指定 projectID"
+          value: ["where=project.id=14735dfa-5553-46cc-b4bd-405e711b223f"]
+        resourceID:
+          summary: "指定 resourceID"
+          value: ["where=resource.id=\"\""]
+        resourceName:
+          summary: "指定 resourceName"
+          value: ["where=resource.name=\"\""]
+        saatUser:
+          summary: "指定 saatUserID"
+          value: ["where=saatUser.id=\"\""]
+        serviceID:
+          summary: "指定 serviceID"
+          value: ["where=service.id=14"]
+        serviceName:
+          summary: "指定 serviceName"
+          value: ["where=service.name=PegasusIAM"]
+        sourceIP:
+          summary: "指定 sourceIP"
+          value: ["where=source.ip=10.78.19.203"]
+        userID:
+          summary: "指定 userID"
+          value: ["where=user.id=ac94ca3c-2376-43df-a5e2-2e2c39595630"]
+    query.op:
+      in: query
+      name: op
+      schema:
+        type: string
+      required: false
+      description: "指定 action.name 前綴"
+      examples:
+        admin:
+          summary: "指定 action.name 是 admin:*"
+          value: "admin"
+    query.from:
+      in: query
+      name: from
+      schema:
+        type: string
+        format: date-time
+        description: UTC Time (RFC3339)
+      required: false
+      description: "指定查詢時間區間(起始時間)"
+      examples:
+        admin:
+          summary: "指定從 2024-10-22T03:05:29.137Z 時間開始"
+          value: "2024-10-22T03:05:29.137Z"
+    query.to:
+      in: query
+      name: to
+      schema:
+        type: string
+        format: date-time
+        description: UTC Time (RFC3339)
+      required: false
+      description: "指定查詢時間區間(結束時間)"
+      examples:
+        admin:
+          summary: "指定到 2024-10-22T03:06:29.137Z 時間結束"
+          value: "2024-10-22T03:06:29.137Z"
+
+  ##
+  #
+  # Responses
+  #
+  ##
+  responses:
+    '201':
+      description: Created
+    '200':
+      description: OK
+    '202':
+      description: Accepted
+    '204':
+      description: No Content
+    '400':
+      description: Bad Request
+    '401':
+      description: Unauthorized
+    '403':
+      description: Forbidden
+    '404':
+      description: Not Found
+    '500':
+      description: Internal Server Error
+
+  ##
+  #
+  # Examples
+  #
+  ##
+  examples:
+  ## log examples
+    listLogsOutput-example-1:
+      value:
+        accessLogs:
+        - action:
+            id: 14272
+            message: ""
+            name: "admin:GetProject"
+            time: "2024-10-22T01:29:23.641Z"
+          meta:
+            hostName: "iam-deployment-7b9897d4dd-rmqk8"
+            latency: "2.924544ms"
+            location: "b29fa38a-37ef-4e64-8fb4-bf8662068882\n"
+            method: "GET"
+            path: "/iam/api/v1/admin/project/14735dfa-5553-46cc-b4bd-405e711b223f"
+            requestID: "f1db4a65-0746-4dfa-801c-233f334db46e"
+            statusCode: 200
+          project:
+            id: "14735dfa-5553-46cc-b4bd-405e711b223f"
+          resource:
+            id: ""
+            name: ""
+          saatUser:
+            id: ""
+          service:
+            id: "14"
+            name: "PegasusIAM"
+          source:
+            ip: "10.78.19.203"
+          user:
+            id: "ac94ca3c-2376-43df-a5e2-2e2c39595630"
+        total: 717
+        
+##
+#
+# Schema
+##
+  schemas:
+  ## logs schema
+    listLogsOutput:
+      type: object
+      properties:
+        accessLogs:
+          type: array
+          items:
+            $ref: '#/components/schemas/logItem'
+        total:
+          type: integer
+    logItem:
+      type: object
+      properties:
+        action:
+          type: object
+          properties:
+            id:
+              type: string
+            message:
+              type: string
+            name:
+              type: string
+            time:
+              type: string
+              format: date-time
+              description: UTC Time (RFC3339)
+        meta:
+          type: object
+          properties:
+            hostName:
+              type: string
+            latency:
+              type: string
+            location:
+              type: string
+            method:
+              type: string
+            path:
+              type: string
+            requestID:
+              type: string
+            statusCode:
+              type: integer
+        project:
+          type: object
+          properties:
+            id:
+              type: string
+        resource:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+        saatUser:
+          type: object
+          properties:
+            id:
+              type: string
+        service:
+          type: object
+          properties:
+            id:
+              type: string
+        source:
+          type: object
+          properties:
+            ip:
+              type: string
+        user:
+          type: object
+          properties:
+            id:
+              type: string

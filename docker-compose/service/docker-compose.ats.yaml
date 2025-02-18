@@ -1,0 +1,26 @@
+services:
+  pegasus-cloud-atsserver:
+    image: ociscloud/golang:1.22.4-${PLATFORM:-ubuntu}-${ARCH:-amd64}
+    container_name: ats-server
+    networks:
+      pegasus-cloud-network:
+        ipv4_address: 172.40.123.0
+    working_dir: /home/${SERVICE_FOLDER_NAME}
+    environment:
+      - GOPROXY=${GOPROXY}
+    volumes:
+      - ${PWD}/..:/home
+      - pegasus-cloud-eventpublishplugin:/var/lib/ASUS/EventPublishPlugin
+      - /Users/cijieli/go:/root/go
+    entrypoint: ["tail", "-f", "/dev/null"]
+    ports:
+      - "8115:8115" # http
+    privileged: true
+networks:
+  pegasus-cloud-network:
+    external: true
+    name: pegasus-cloud-network
+volumes:
+  pegasus-cloud-eventpublishplugin:
+    name: pegasus-cloud-eventpublishplugin
+    external: true
