@@ -1,6 +1,6 @@
 %define RPM_BUILD_ROOT _topdir
 %define Name AuditTrackService
-%define Version 0.0.2
+%define Version 0.0.3
 %define Release 1
 %define BuildRoot %{_topdir}/BUILDROOT/%{Name}-%{Version}-%{Release}.x86_64
 %define Group pegasus

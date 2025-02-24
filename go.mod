@@ -19,9 +19,9 @@ require (
 	gorm.io/driver/mysql v1.5.6
 	gorm.io/gorm v1.25.10
 	// pegasus-cloud.com/aes/audittrackserviceclient v0.0.0-00010101000000-000000000000
-	pegasus-cloud.com/aes/eventpublishpluginclient v0.2.2
-	pegasus-cloud.com/aes/pegasusiamclient v1.8.2
-	pegasus-cloud.com/aes/toolkits v0.4.3
+	pegasus-cloud.com/aes/eventpublishpluginclient v0.2.3
+	pegasus-cloud.com/aes/pegasusiamclient v1.8.3
+	pegasus-cloud.com/aes/toolkits v0.4.5
 )
 
 require (

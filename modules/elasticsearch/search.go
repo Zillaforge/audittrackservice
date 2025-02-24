@@ -37,13 +37,14 @@ type SearchOutput struct {
 					DisplayName string `json:"displayName"`
 				} `json:"action"`
 				Meta struct {
-					HostName   string `json:"hostName"`
-					Latency    string `json:"latency"`
-					Location   string `json:"location"`
-					Method     string `json:"method"`
-					Path       string `json:"path"`
-					RequestID  string `json:"requestID"`
-					StatusCode int    `json:"statusCode"`
+					HostName             string `json:"hostName"`
+					Latency              string `json:"latency"`
+					Location             string `json:"location"`
+					Method               string `json:"method"`
+					Path                 string `json:"path"`
+					RequestID            string `json:"requestID"`
+					StatusCode           int    `json:"statusCode"`
+					AvailabilityDistrict string `json:"ad"`
 				} `json:"meta"`
 				Project struct {
 					ID string `json:"id"`

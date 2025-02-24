@@ -9,7 +9,7 @@ const (
 	LowerAbbrName  = "ats"
 
 	Kind                 = PascalCaseName
-	Version              = "0.0.2"
+	Version              = "0.0.3"
 	APIPrefix            = "/" + LowerAbbrName + "/api/"
 	APIVersion           = "v1"
 	GlobalConfigPath     = "etc/ASUS"
@@ -42,6 +42,7 @@ const (
 	HdrSystemAdminFromKong   = "System-Admin"
 	HdrUserAccountFromKong   = "User-Account"
 	HdrSAATUserIDFromKong    = "SAAT-User-ID"
+	HdrAvailabilityDistrict  = "X-Availability-District"
 
 	// Context
 	CtxLocationID    = HdrLocationID
@@ -71,6 +72,7 @@ const (
 	ESQueryProjectID  = "project.id"
 	ESQueryUserID     = "user.id"
 	ESQueryActionTime = "action.time"
+	ESQueryMetaAD     = "meta.ad"
 )
 
 type CtxWithExtraVal struct{}

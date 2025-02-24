@@ -16,16 +16,17 @@ import (
 )
 
 type ListLogsInput struct {
-	Service   string   `form:"service"`
-	Offset    int      `form:"offset"`
-	Limit     int      `form:"limit"`
-	Where     []string `form:"where"`
-	Language  string   `form:"language"`
-	From      string   `form:"from"`
-	To        string   `form:"to"`
-	UserID    string
-	ProjectID string
-	_         struct{}
+	Service              string   `form:"service"`
+	Offset               int      `form:"offset"`
+	Limit                int      `form:"limit"`
+	Where                []string `form:"where"`
+	Language             string   `form:"language"`
+	From                 string   `form:"from"`
+	To                   string   `form:"to"`
+	UserID               string
+	ProjectID            string
+	AvailabilityDistrict string
+	_                    struct{}
 }
 
 type ListLogsOutput struct {
@@ -40,8 +41,9 @@ func ListLogs(c *gin.Context) {
 		requestID = util.MustGetContextRequestID(c)
 
 		input = &ListLogsInput{
-			UserID:    c.GetString(cnt.CtxUserID),
-			ProjectID: c.GetString(cnt.CtxProjectID),
+			UserID:               c.GetString(cnt.CtxUserID),
+			ProjectID:            c.GetString(cnt.CtxProjectID),
+			AvailabilityDistrict: c.GetHeader(cnt.HdrAvailabilityDistrict),
 		}
 		output = &ListLogsOutput{}
 		err    error
@@ -132,6 +134,14 @@ func ListLogs(c *gin.Context) {
 		},
 	)
 	searchInput.Query.Query.Bool.MinShouldMatch = 1
+	// 若 Request Header 有帶 AvailabilityDistrict 則加入篩選條件
+	if input.AvailabilityDistrict != "" {
+		searchInput.Query.Query.Bool.Filters = append(searchInput.Query.Query.Bool.Filters,
+			elasticsearch.QueryItem{
+				Match: map[string]string{cnt.ESQueryMetaAD: input.AvailabilityDistrict},
+			},
+		)
+	}
 
 	searchOutput, searchErr := elasticsearch.Search(c, searchInput)
 	if searchErr != nil {

@@ -6,7 +6,7 @@ WORK_DIR ?= /home/AuditTrackService
 GOVERSION ?= 1.22.4
 OS ?= ubuntu
 ARCH ?= amd64
-PREVERSION ?= 0.0.2
+PREVERSION ?= 0.0.3
 VERSION ?= $(shell cat VERSION)
 PWD := $(shell pwd)
 GO_PROXY ?= "https://proxy.golang.org,http://proxy.pegasus-cloud.com:8078"
@@ -73,7 +73,7 @@ release-image:
 	@make set-version
 	@mkdir -p build/scratch_image/tmp
 	@docker rm -f build-env
-	@docker run --name build-env --rm -e GOPROXY=$(GO_PROXY) -e GOSUMDB="off" --network=host -v /Users/cijieli/go:/root/go -v $(PWD)/..:/home -w $(WORK_DIR) $(OWNER)/golang:$(GOVERSION)-$(OS)-$(ARCH) make build-container
+	@docker run --name build-env --rm -e GOPROXY=$(GO_PROXY) -e GOSUMDB="off" --network=host -v $(PWD)/..:/home -w $(WORK_DIR) $(OWNER)/golang:$(GOVERSION)-$(OS)-$(ARCH) make build-container
 	@docker rmi -f $(OWNER)/$(IMAGE_NAME):$(RELEASE_VERSION)
 	@docker build -t $(OWNER)/$(IMAGE_NAME):$(RELEASE_VERSION) build/scratch_image/
 	@docker run --name build-env --rm --network=host -v $(PWD)/..:/home -w $(WORK_DIR) $(OWNER)/golang:$(GOVERSION)-$(OS)-$(ARCH) rm -rf build/scratch_image/tmp/*
