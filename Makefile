@@ -5,7 +5,7 @@ IMAGE_NAME ?= audit-track-service
 WORK_DIR ?= /home/AuditTrackService
 GOVERSION ?= 1.22.4
 OS ?= ubuntu
-ARCH ?= amd64
+ARCH ?= $(shell uname -m | sed 's/x86_64/amd64/' | sed 's/aarch64/arm64/')
 PREVERSION ?= 0.0.3
 VERSION ?= $(shell cat VERSION)
 PWD := $(shell pwd)
@@ -76,7 +76,7 @@ release-image:
 	@docker run --name build-env --rm -e GOPROXY=$(GO_PROXY) -e GOSUMDB="off" --network=host -v $(PWD)/..:/home -w $(WORK_DIR) $(OWNER)/golang:$(GOVERSION)-$(OS)-$(ARCH) make build-container
 	@docker rmi -f $(OWNER)/$(IMAGE_NAME):$(RELEASE_VERSION)
 	@docker build -t $(OWNER)/$(IMAGE_NAME):$(RELEASE_VERSION) build/scratch_image/
-	@docker run --name build-env --rm --network=host -v $(PWD)/..:/home -w $(WORK_DIR) $(OWNER)/golang:$(GOVERSION)-$(OS)-$(ARCH) rm -rf build/scratch_image/tmp/*
+	@rm -rf build/scratch_image/tmp/
 
 .PHONY: release-image-file
 release-image-file: release-image
@@ -96,7 +96,7 @@ push-image:
 
 .PHONY: start
 start:
-	@go run main.go -c etc/audit-track-service.yaml serve
+	@go run main.go -c docker-compose/etc/ats.yaml serve
 
 .PHONY: init
 init:
