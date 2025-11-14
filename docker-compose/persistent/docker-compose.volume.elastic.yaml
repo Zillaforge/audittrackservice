@@ -1,0 +1,20 @@
+services: 
+  pegauss-cloud-elastic-volume:
+    container_name: elastic-volume
+    image: ociscloud/debugger:1.0.2
+    volumes:
+      - dev-elasticsearch:/mnt/es
+      - dev-kibana:/mnt/kibana
+    networks: 
+      pegasus-cloud-network:
+          ipv4_address: 172.40.0.6
+networks:
+  pegasus-cloud-network:
+    external: true
+    name: pegasus-cloud-network
+
+volumes:
+  dev-elasticsearch:
+    name: dev-elasticsearch
+  dev-kibana:
+    name: dev-kibana    

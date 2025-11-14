@@ -13,15 +13,15 @@ AuditTrackService:
       # expose_headers: ["host-id", "version-id", "location-id"]
   logger:
     system_log:
-      path: log/
+      path: /mnt/log
       mode: debug
       show_in_console: true
     access_log:
-      path: log/
+      path: /mnt/log
     event_consume_log:
-      path: log/
+      path: /mnt/log
   tracer:
-    enable: true
+    enable: false
     host: http://pegasus-cloud-jaeger:14268/api/traces
     timeout: 10
   # translation_list 定義 action 對應名稱詞彙的列表
@@ -30,214 +30,22 @@ AuditTrackService:
     path: "etc/zh-tw.json"
 elasticsearch:
   hosts:
-  - https://10.78.26.146:9200 # hot data
-  - https://10.78.26.147:9200 # hot data
-  - https://10.78.26.225:9200 # cold data
+  - http://elasticsearch:9200 # hot data
   account: elastic
-  password: 3X+t8evhnhCcZeKt-=HK
+  password: password
   timeout: 60
   pipelines:
-  - name: pegasusiam-pipeline
+  - name: pipeline-pegasusiam
     white_list:
-    - "user:CreateMembership"
-    - "user:CreateMembershipBatch"
-    - "user:CreateOAuth20"
-    - "user:CreatePermissionByProject"
-    - "user:CreatePersonalAccessAPIToken"
-    - "user:DeleteMembership"
-    - "user:DeleteOAuth20"
-    - "user:DeletePermissionByProject"
-    - "user:DeletePersonalAccessAPIToken"
-    - "user:DisableMFA"
-    - "user:EnableMFA"
-    - "user:ForceChangePassword"
-    - "user:GenerateMFA"
-    - "user:RefreshTokenOAuth20"
-    - "user:RegisterMFA"
-    - "user:SetMembershipOwner"
-    - "user:UpdateCliSecrets"
-    - "user:UpdateCredential"
-    - "user:UpdateMembershipRole"
-    - "user:UpdatePassword"
-    - "user:UpdatePermissionByProject"
-    - "user:UpdateToken"
-    - "user:UpdateUserPermissionByProject"
-    - "user:UpdatePublicKey"
-    - "user:CreateSAML"
-    - "user:DeleteSAML"
-    - "user:UpdateSAML"
-    - "user:UpdateUser"
-    - "user:UpdateProject"
-    - "user:UpdateMembership"
-    - "admin:UpdateCliSecrets"
-    - "admin:CreateMembership"
-    - "admin:CreateMembershipBatch"
-    - "admin:CreateOAuth20"
-    - "admin:CreatePermission"
-    - "admin:CreatePersonalAccessAPITokenByUser"
-    - "admin:CreateProject"
-    - "admin:CreateUser"
-    - "admin:DeleteMembership"
-    - "admin:DeleteOAuth20"
-    - "admin:DeletePermission"
-    - "admin:DeletePersonalAccessAPITokenByUser"
-    - "admin:DeleteProject"
-    - "admin:DeleteProjectUsageTime"
-    - "admin:DeleteUser"
-    - "admin:DeleteUserUsageTime"
-    - "admin:DisableMFA"
-    - "admin:SetJailerByUser"
-    - "admin:SetMemFrozenByUser"
-    - "admin:SetMembershipOwner"
-    - "admin:SetProjectFrozen"
-    - "admin:SetUserFrozen"
-    - "admin:UpdateCredential"
-    - "admin:UpdateMembership"
-    - "admin:UpdatePassword"
-    - "admin:UpdatePermission"
-    - "admin:UpdateProject"
-    - "admin:UpdateProjectUsageTime"
-    - "admin:UpdateUser"
-    - "admin:UpdateUserUsageTime"
-    - "admin:UpdateUserAttribute"
-    - "admin:CreateSAML"
-    - "admin:DeleteSAML"
-    - "admin:UpdateSAML"
-    - "admin:CreateSimulationAccessAPITokenByUser"
-  - name: cloudstorage-pipeline
-    white_list:
-    - "user:UpdateQuota"
-    - "admin:CreateBucketInfo"
-    - "admin:DeleteBucketInfoByProjectID"
-    - "admin:UpdateBucketInfo"
-    - "admin:DeleteBucketInfo"
-    - "admin:ResetBucketACLs"
-    - "admin:UpdateDuTask"
-    - "admin:DeleteDuTask"
-    - "admin:DeleteFilesystemProjectID"
-    - "admin:UpdateQuota"
-    - "s3:OpCreateBucket"
-    - "s3:OpDeleteBucket"
-    - "s3:OpPutBucketACL"
-    - "s3:OpCopyObject"
-    - "s3:OpDeleteObject"
-    - "s3:OpDeleteObjects"
-    - "s3:OpPutObject"
-    - "s3:OpPutObjectACL"
-    - "s3:OpAbortMultipartUpload"
-    - "s3:OpCompleteMultipartUpload"
-    - "s3:OpCreateMultipartUpload"
-    - "s3:OpUploadPart"
-    - "s3:OpUploadPartCopy"
-  - name: filestorage-pipeline
-    white_list:
-    - "ftp:DeleteDir"
-    - "ftp:DeleteFile"
-    - "ftp:MakeDir"
-    - "ftp:PutFile"
-    - "ftp:Rename"
-    - "sftp:WriteFile"
-    - "sftp:MkDir"
-    - "sftp:Remove"
-    - "sftp:Rename"
-    - "sftp:RmDir"
-    - "sftp:SetStat"
-  - name: audittrackservice-pipeline
-    white_list:
-    - "admin:SetPipeline"
-  - name: cloudkubeservice-pipeline
-    white_list:
-    - "user:CreateCluster"
-    - "user:DeleteCluster"
-    - "user:CreateNodegroup"
-    - "user:UpdateNodegroup"
-    - "user:DeleteNodegroup"
-    - "user:UpdateClusterconfig"
-    - "user:UpgradeCluster"
-  - name: containerregistrymanagement-pipeline
-    white_list:
-    - "user:DeleteRepository"
-    - "user:CreateTag"
-    - "user:DeleteTag"
-    - "user:UpdateRepository"
-    - "admin:UpdateRegistry"
-    - "admin:DeleteRegistry"
-    - "admin:UpdateRepository"
-    - "admin:DeleteRepository"
-    - "admin:CreateTag"
-    - "admin:DeleteTag"
-  - name: remotedispatchservice-pipeline
-    white_list:
-    - "user:CreateResource"
-    - "user:UpdateResource"
-    - "user:DeleteResource"
-    - "user:SyncResource"
-    - "user:CreateTask"
-    - "user:UpdateTask"
-    - "user:DeleteTask"
-    - "user:CreateJobByTask"
-    - "user:TerminateJobByTask"
-    - "user:DeleteJobByTask"
-    - "user:AddResourcesToTask"
-    - "user:RemoveResourceFromTask"
-    - "admin:CreateFlavor"
-    - "admin:UpdateFlavor"
-    - "admin:DeleteFlavor"
-    - "admin:CreateSkeleton"
-    - "admin:UpdateSkeleton"
-    - "admin:DeleteSkeleton"
-    - "admin:CreateResource"
-    - "admin:UpdateResource"
-    - "admin:DeleteResource"
-    - "admin:SyncResource"
-    - "admin:CreateTask"
-    - "admin:UpdateTask"
-    - "admin:DeleteTask"
-    - "admin:CreateJobByTask"
-    - "admin:TerminateJobByTask"
-    - "admin:DeleteJobByTask"
-    - "admin:AddResourcesToTask"
-    - "admin:RemoveResourceFromTask"
-  - name: virtualregistrymanagement-pipeline
-    white_list:
-    - "user:CreateRepository"
-    - "user:UpdateRepository"
-    - "user:DeleteRepository"
-    - "user:CreateTag"
-    - "user:UpdateTag"
-    - "user:DeleteTag"
-    - "user:CreateMemberAclBatch"
-    - "user:DeleteMemberAcl"
-    - "user:CreateProjectAcl"
-    - "user:DeleteProjectAcl"
-    - "user:UploadImage"
-    - "user:CreateSnapshot"
-    - "admin:GetDetailVersions"
-    - "admin:CreateRepository"
-    - "admin:UpdateRepository"
-    - "admin:DeleteRepository"
-    - "admin:CreateTag"
-    - "admin:UpdateTag"
-    - "admin:DeleteTag"
-    - "admin:CreateMemberAclBatch"
-    - "admin:DeleteMemberAcl"
-    - "admin:CreateProjectAcl"
-    - "admin:DeleteProjectAcl"
-    - "admin:UploadImage"
-    - "admin:ImportImage"
-    - "admin:CreateSnapshot"
-    - "admin:UpdateProject"
-    - "admin:SetRepositoryProtect"
-    - "admin:SetTagProtect"
-    - "admin:UnsetRepositoryProtect"
-    - "admin:UnsetTagProtect"
+    - "admin:GetProject"
 authentication:
   service: pegasus-cloud-iam
 services:
   - name: pegasus-cloud-iam
     kind: iam
     hosts: 
-      - pegasus-cloud-iamserver:5051
+      # - pegasus-cloud-iamserver:5051
+      - pegasus-cloud-iamserver-release:5051
     tls:
       enable: false
       cert_path: /root/server-csr/IAM.pem

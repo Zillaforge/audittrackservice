@@ -1,26 +1,56 @@
 services:
   pegasus-cloud-atsserver:
-    image: ociscloud/golang:1.22.4-${PLATFORM:-ubuntu}-${ARCH:-amd64}
+    profiles:
+      - ${ATS_DISABLE:-}    
+    image: golang:1.22.4-alpine
     container_name: ats-server
     networks:
       pegasus-cloud-network:
         ipv4_address: 172.40.123.0
-    working_dir: /home/${SERVICE_FOLDER_NAME}
+    working_dir: /home/${ATS_FOLDER_NAME}
     environment:
       - GOPROXY=${GOPROXY}
     volumes:
       - ${PWD}/..:/home
-      - pegasus-cloud-eventpublishplugin:/var/lib/ASUS/EventPublishPlugin
-      - /Users/cijieli/go:/root/go
-    entrypoint: ["tail", "-f", "/dev/null"]
+      - ${PWD}/docker-compose/etc/ats.yaml:/mnt/ats.yaml
+      - core-service-log:/mnt/log
+    entrypoint: 
+     - "sh"
+     - "-c"
+     - |-
+       apk add make libc6-compat && \
+       rm -rf tmp/* && \
+       make RELEASE_MODE=prod go-build && \
+       cp tmp/* /AuditTrackService && \
+       /AuditTrackService serve -c /mnt/ats.yaml
     ports:
       - "8115:8115" # http
-    privileged: true
+
+  pegasus-cloud-atsserver-release:
+    profiles:
+      - ${ATS_RELEASE_DISABLE:-}
+    image: ociscloud/audit-track-service:0.0.3
+    container_name: ats-server-release
+    networks:
+      pegasus-cloud-network:
+        ipv4_address: 172.40.123.1
+    volumes:
+      - ${PWD}/docker-compose/etc/ats.yaml:/mnt/ats.yaml
+      - ${PWD}/etc/zh-tw.json:/etc/zh-tw.json:ro
+      - core-service-log:/mnt/log
+    command: ["/AuditTrackService", "serve", "-c", "/mnt/ats.yaml"]
+    ports:
+      - "8115:8115" # http
+    restart: on-failure
+
+
 networks:
   pegasus-cloud-network:
     external: true
     name: pegasus-cloud-network
+
+
 volumes:
-  pegasus-cloud-eventpublishplugin:
-    name: pegasus-cloud-eventpublishplugin
+  core-service-log:
+    name: core-service-log
     external: true

@@ -1,0 +1,17 @@
+services: 
+  pegauss-cloud-log-volume:
+    container_name: log-volume
+    image: ociscloud/debugger:1.0.2
+    volumes:
+      - core-service-log:/mnt/log
+    networks: 
+      pegasus-cloud-network:
+          ipv4_address: 172.40.0.10
+networks:
+  pegasus-cloud-network:
+    external: true
+    name: pegasus-cloud-network
+
+volumes:
+  core-service-log:
+    name: core-service-log

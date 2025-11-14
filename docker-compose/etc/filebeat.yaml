@@ -1,0 +1,74 @@
+# logging.level: debug
+# logging.selectors: ["elasticsearch"]
+# logging.to_files: true
+# logging.metrics.enabled: false
+
+filebeat.inputs:
+  - type: filestream
+    id: iam_access
+    paths:
+      - /var/log/ASUS/iam_access.log
+    parsers:
+      - ndjson:
+          target: ""
+          add_error_key: true
+          
+processors:
+  - add_host_metadata:
+      when.not.contains.tags: forwarded
+  - drop_fields:
+      fields: ["agent", "ecs", "host"]
+      ignore_missing: true
+  - copy_fields:
+      fields:
+        - from: service.name
+          to: service.auditLogName
+      fail_on_error: false
+      ignore_missing: true
+  
+# setup.ilm.enabled: false   # 關閉 ILM，避免自動建立 data stream
+setup.template.name: "accesslog"
+setup.template.pattern: "accesslog-*"
+setup.template.settings:
+  index.number_of_shards: 1
+  index.number_of_replicas: 1
+  # index.lifecycle.name: accesslog-ilm
+  # index.routing.allocation.require._tier_preference: data_hot
+setup.template.append_fields:
+  - name: cloudinfra_log_type
+    type: keyword
+    ignore_above: 128
+  - name: project.id
+    type: keyword
+    ignore_above: 128
+  - name: saatUser.id
+    type: keyword
+    ignore_above: 128
+  - name: action.id
+    type: keyword
+    ignore_above: 128
+  - name: action.name
+    type: keyword
+    ignore_above: 512
+  - name: action.message
+    type: text
+  - name: action.time
+    type: date
+
+
+# output.console:
+#   pretty: true
+
+
+output.elasticsearch:
+  hosts:
+    - http://elasticsearch:9200
+  index: accesslog-%{[service.auditLogName]}
+  password: password
+  pipeline: pipeline-%{[service.auditLogName]}
+  preset: balanced
+  protocol: http
+  ssl:
+    enabled: false
+    verification_mode: none
+  username: elastic
