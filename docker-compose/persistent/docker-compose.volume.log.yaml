@@ -1,7 +1,7 @@
 services: 
   pegauss-cloud-log-volume:
     container_name: log-volume
-    image: ociscloud/debugger:1.0.2
+    image: ${OWNER}/debugger:1.0.2
     volumes:
       - core-service-log:/mnt/log
     networks: 

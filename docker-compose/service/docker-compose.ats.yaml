@@ -29,7 +29,7 @@ services:
   pegasus-cloud-atsserver-release:
     profiles:
       - ${ATS_RELEASE_DISABLE:-}
-    image: ociscloud/audit-track-service:0.0.3
+    image: ${OWNER}/audit-track-service:0.0.3
     container_name: ats-server-release
     networks:
       pegasus-cloud-network:

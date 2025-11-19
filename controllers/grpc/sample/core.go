@@ -1,7 +1,7 @@
 package sample
 
 // import (
-// 	"pegasus-cloud.com/aes/audittrackserviceclient/pb"
+// 	"github.com/Zillaforge/audittrackserviceclient/pb"
 // )
 
 // // Method is implement all methods as pb.ModelCRUDControllerServer

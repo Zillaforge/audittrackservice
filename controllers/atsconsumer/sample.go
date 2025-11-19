@@ -9,9 +9,9 @@ package atsconsumer
 // 	"fmt"
 
 // 	"go.uber.org/zap"
-// 	atsPB "pegasus-cloud.com/aes/audittrackserviceclient/pb"
-// 	"pegasus-cloud.com/aes/toolkits/tracer"
-// 	tkUtils "pegasus-cloud.com/aes/toolkits/utilities"
+// 	atsPB "github.com/Zillaforge/audittrackserviceclient/pb"
+// 	"github.com/Zillaforge/toolkits/tracer"
+// 	tkUtils "github.com/Zillaforge/toolkits/utilities"
 // )
 
 // func UnmarshalSample(input *ecCom.Data) (output *atsPB.SampleInput) {

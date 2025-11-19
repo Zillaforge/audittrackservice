@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"pegasus-cloud.com/aes/toolkits/mviper"
+	"github.com/Zillaforge/toolkits/mviper"
 )
 
 var _translationMap map[string]map[string]string

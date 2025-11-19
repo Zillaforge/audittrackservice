@@ -1,7 +1,7 @@
 services: 
   pegauss-cloud-elastic-volume:
     container_name: elastic-volume
-    image: ociscloud/debugger:1.0.2
+    image: ${OWNER}/debugger:1.0.2
     volumes:
       - dev-elasticsearch:/mnt/es
       - dev-kibana:/mnt/kibana

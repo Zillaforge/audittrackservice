@@ -4,7 +4,7 @@ package server
 // 	ctlSample "AuditTrackService/controllers/grpc/sample"
 
 // 	"google.golang.org/grpc"
-// 	"pegasus-cloud.com/aes/audittrackserviceclient/pb"
+// 	"github.com/Zillaforge/audittrackserviceclient/pb"
 // )
 
 // func grpcRouters(srv *grpc.Server) {

@@ -8,7 +8,7 @@ import (
 	mid "AuditTrackService/middlewares/api"
 
 	"github.com/gin-gonic/gin"
-	pbac "pegasus-cloud.com/aes/toolkits/pbac/gin"
+	pbac "github.com/Zillaforge/toolkits/pbac/gin"
 )
 
 func enableUserAuditTrackServiceRouter(rg *gin.RouterGroup) {

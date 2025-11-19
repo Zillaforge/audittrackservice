@@ -3,7 +3,7 @@ package sample
 // import (
 // 	"context"
 
-// 	"pegasus-cloud.com/aes/audittrackserviceclient/pb"
+// 	"github.com/Zillaforge/audittrackserviceclient/pb"
 // )
 
 // func (m *Method) Sample(ctx context.Context, input *pb.SampleInput) (output *pb.SampleOutput, err error) {

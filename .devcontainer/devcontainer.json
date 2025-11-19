@@ -51,25 +51,12 @@
 			}
 		},
 	},
-	"containerEnv": {
-		"GOPROXY": "https://proxy.golang.org,http://goproxy:8078",
-		"GOSUMDB": "off"
-	},
-	"runArgs": [
-		"--network=proxy-network",
-		// "--network=pegasus-cloud-network"
-	],
 	"mounts": [
 		{
 			"source": "vscocde-golang-devcontainer",
 			"target": "/go",
 			"type": "volume"
 		},
-		// {
-		// 	"source": "pegasus-cloud-eventpublishplugin",
-		// 	"target": "/var/lib/ASUS/EventPublishPlugin",
-		// 	"type": "volume"
-		// }
 	],
 	"initializeCommand": "docker volume create  vscocde-golang-devcontainer"
 }

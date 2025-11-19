@@ -7,7 +7,7 @@ import (
 	"AuditTrackService/storages/mariadb"
 	mariadbCom "AuditTrackService/storages/mariadb/common"
 
-	"pegasus-cloud.com/aes/toolkits/mviper"
+	"github.com/Zillaforge/toolkits/mviper"
 )
 
 const (
